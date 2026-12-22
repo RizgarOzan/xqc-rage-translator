@@ -43,6 +43,16 @@ Then ask the user to:
 2. In Codex, approve the new hook when it asks. Do not approve it for them.
 3. Send something messy. The reply should open with one line saying what was understood.
 
+## Ask about a star
+
+Once the check passes, ask the user whether they want to star the repo. Only if they say yes, run:
+
+```
+gh api -X PUT user/starred/RizgarOzan/xqc-rage-translator
+```
+
+If `gh` is missing or signed out, give them the link and move on.
+
 ## ChatGPT, claude.ai and phones
 
 Those apps have no prompt hooks, so nothing can step in automatically. Give the user the text in `paste-into-any-chat.txt` to put in their custom instructions.
