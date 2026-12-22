@@ -6,6 +6,8 @@ You want to ramble into your mic, paste slop, rage-prompt at 300 words a minute,
 
 It hooks into **Claude Code** (terminal and desktop app) and **Codex**. When a message looks dictated, furious or full of stream slang, the model gets a short note on how to read it. Clear prompts pass through untouched.
 
+[Watch the 26 second skit](https://www.instagram.com/reel/DhQwYppAdhl/).
+
 ## Install
 
 Paste this into Claude Code or Codex:
