@@ -63,6 +63,7 @@ English and Turkish rants both work.
 - ChatGPT, claude.ai and mobile apps have no hooks. Paste [this text](paste-into-any-chat.txt) into your custom instructions there.
 - The hook is a small local Python script with plain regexes. It makes no network calls, needs no API key and stores nothing. The model you already use does the translating.
 - It will not make a strong model smarter. In my one side-by-side test, Claude Sonnet made the same code change with and without it. What changed is that it told me how it read the rant before touching anything.
+- Tested on Windows only. This version ran live in Claude Code. In Codex I have only run my own earlier version of the same hook.
 - `RAGE_TRANSLATOR_OFF=1` turns it off, and `python install.py --uninstall` removes it.
 
 ## Credits
