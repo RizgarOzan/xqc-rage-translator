@@ -11,6 +11,9 @@ RANT = ("bro the login page is SO slow like literally nobody waits that long mak
 RANT_TR = ("ya giriş sayfası çok yavaş yani kimse beklemez bunu 2 saniyede açılsın yok yok 1 saniye olsun. ödeme kısmına sakın "
            "elleme geçen sefer bozdun. bir de buton çirkin ama neyse onu şimdilik bırak sonra bakarız")
 
+SHOUTED = ("Bro! The login page is SO slow! Make it load in two seconds. Wait, no, ONE! And do not touch payments! "
+           "The button is ugly too. But not now!")
+
 
 def run(data, **env):
     base = {k: v for k, v in os.environ.items() if not k.startswith(("RAGE_", "CLAUDE_CODE_"))}
@@ -20,12 +23,13 @@ def run(data, **env):
 
 class Hook(unittest.TestCase):
     def test_rants(self):
-        for text in (RANT, RANT_TR, "<system-reminder>\nLinked sessions\n</system-reminder>\n\n" + RANT):
+        for text in (RANT, RANT_TR, SHOUTED, "<system-reminder>\nLinked sessions\n</system-reminder>\n\n" + RANT):
             self.assertEqual(r.notes(text), [r.LONG], text[:40])
 
     def test_short(self):
         self.assertEqual(r.notes("wtf why is the header blue now i said keep it green"), [r.SHORT])
         self.assertEqual(r.notes("make the font 14 wait no 16 on the settings page"), [r.SHORT])
+        self.assertEqual(r.notes("two seconds, no wait, one, and don't touch payments."), [r.SHORT])
 
     def test_stuck(self):
         for text in ("still broken", "3 times now and it still fails", "same error again", "yine aynı hata"):

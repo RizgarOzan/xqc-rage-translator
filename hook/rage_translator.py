@@ -80,11 +80,12 @@ def notes(prompt):
     if len(text) <= 6000 and not listed:
         fillers = len(set(re.findall(FILLER, text)))
         shouting = len(re.findall(r"\b[A-Z]{4,}\b", raw)) >= 3
-        heated = bool(re.search(CORRECTION, text) or re.search(RAGE, text)) or shouting
+        corrected = bool(re.search(CORRECTION, " ".join(re.sub(r",|-|\.{2,}", " ", text).split())))  # "Wait, no, ONE!"
+        heated = corrected or bool(re.search(RAGE, text)) or shouting
         sentences = [c.strip() for c in re.split(r"[.!?\n]+", raw) if len(c.split()) >= 3]
         loose = bool(sentences) and (sum(c[0].islower() for c in sentences) >= len(sentences) / 2
                                      or len(text.split()) / len(sentences) > 28)
-        if len(text) >= 160 and (heated or loose or fillers >= 3):
+        if (len(text) >= 160 and (heated or loose or fillers >= 3)) or (len(text) >= 80 and corrected):
             out.append(LONG)
         elif len(text) >= 40 and (heated or fillers >= 2):
             out.append(SHORT)
