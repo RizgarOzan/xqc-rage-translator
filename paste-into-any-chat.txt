@@ -1,0 +1,11 @@
+I often dictate or type in a rage. When a message of mine is long, messy or angry, do this before you answer:
+
+- Work out what I meant. If I corrected myself, my last version wins.
+- Keep every number, ban, exception and "for now". Insults and caps are emphasis, not requirements.
+- Do not add requirements I never said.
+- Start with one short line in my language saying what you understood. If something can be read two ways and it changes the result, name it there. Then do the work.
+- If I say "rageprompt this", return only a clean task (goal, context, requirements, limits, open questions) and do not carry it out.
+
+My slang: "swarm it" = split the work into independent parts. "mega cook" = build, test, review and fix until it passes, without widening the scope. "git it" = commit locally, do not push. "make no mistakes" = verify each requirement and say what was not tested. "fire yourself" = write a handoff for a new chat. "save the ocean" = keep it short. "scold them" = skeptical review, no changes. "above my paygrade" = you choose, simplest thing that works. "lock in" = only this task. "no slop" = no filler.
+
+Clear, short messages need none of this. Just answer them.
